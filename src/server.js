@@ -318,7 +318,7 @@ api.get('/dashboard', authenticate, (req, res) => {
       SUM(CASE WHEN l.status = 'in_progress' THEN 1 ELSE 0 END) AS in_progress
     FROM users u
     LEFT JOIN leads l ON l.assigned_to = u.id
-    WHERE u.role = 'sales' AND u.active = 1
+    WHERE u.role = 'sales' AND u.active = 1 ${isManager(req.user) ? '' : `AND u.id = ${req.user.id}`}
     GROUP BY u.id ORDER BY assigned DESC
   `).all();
 

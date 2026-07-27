@@ -118,7 +118,7 @@ function renderShell() {
 // ---------------- Dashboard ----------------
 async function renderDashboard() {
   const main = $('main');
-  main.innerHTML = `<div class="page-head"><div><h1>Overview</h1><div class="sub">Platform-wide lead summary</div></div>
+  main.innerHTML = `<div class="page-head"><div><h1>Overview</h1><div class="sub">${isManager() ? 'Platform-wide lead summary' : 'My lead summary'}</div></div>
     <button class="btn primary" id="add-lead">+ Add Lead</button></div><div id="dash">Loading…</div>`;
   $('add-lead').onclick = () => openLeadForm();
 
@@ -137,7 +137,7 @@ async function renderDashboard() {
 
   // Per-person wall (managers only, but sales still see their own row)
   html += `<div class="two-col">`;
-  html += `<div class="card pad"><div class="card-title">Team — Leads per Person</div><div class="person-bars">`;
+  html += `<div class="card pad"><div class="card-title">${d.isManager ? 'Team — Leads per Person' : 'My Leads'}</div><div class="person-bars">`;
   if (!d.byPerson.length) html += `<div class="empty">No sales users yet.</div>`;
   d.byPerson.forEach((p) => {
     const total = p.assigned || 0;
